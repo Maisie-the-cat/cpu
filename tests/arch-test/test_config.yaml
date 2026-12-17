@@ -1,0 +1,8 @@
+name: cpu-rv64im
+compiler_exe: clang
+objdump_exe: riscv64-unknown-elf-objdump
+ref_model_exe: sail_riscv_sim # executable name on $PATH or full path to executable
+udb_config: cpu-rv64im.yaml
+linker_script: link.ld
+dut_include_dir: . # Directory containing DUT specific rvmodel_macros.h header
+include_priv_tests: False # no Zicsr, so no privileged tests

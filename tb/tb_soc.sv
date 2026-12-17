@@ -12,10 +12,12 @@ module tb_soc;
     always #5 clk = ~clk;
 
     string prog;
+    integer timeout_cycles;
     logic [31:0] words [0:65535];
     integer i;
     initial begin
         if (!$value$plusargs("PROG=%s", prog)) prog = "build/core_test.hex";
+        if (!$value$plusargs("TIMEOUT=%d", timeout_cycles)) timeout_cycles = 200000;
         for (i = 0; i < 65536; i = i + 1) words[i] = 32'h00000013;
         $readmemh(prog, words);
         for (i = 0; i < 32768; i = i + 1)
@@ -34,7 +36,7 @@ module tb_soc;
                 $finish;
             end
             begin
-                repeat (200000) @(posedge clk);
+                repeat (timeout_cycles) @(posedge clk);
                 $display("FAIL timeout pc=%h cycles=%0d retired=%0d",
                          dut.dbg_pc, cycles, retired);
                 $finish;
