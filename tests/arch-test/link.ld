@@ -1,6 +1,6 @@
 /* Set these to match the DUT memory map and hart count. */
 RAM_ORIGIN = 0x00000000;
-RAM_LENGTH = 0x00040000; /* 256 KiB on-chip RAM */
+RAM_LENGTH = 0x00800000; /* 8 MiB on-chip RAM */
 TEST_BASE = RAM_ORIGIN;
 NUM_HARTS = 1;
 
