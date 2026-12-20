@@ -11,7 +11,7 @@
       // reads of `misa` always return 0.  Note that if `misa` is not
       // implemented, then `mutable_misa` cannot be set to `true`
       // in the extensions with this field below.
-      "implemented": false,
+      "implemented": true,
       // Whether non-standard extensions are supported.  This affects
       // the value of the `misa.X` bit, which is currently read-only.
       "has_non_standard_extensions": false
@@ -37,7 +37,7 @@
       // to as it is read-only zero.
       "writable_bits": { "len": 32, "value": "0xFFFF_FFFD" }
     },
-    "writable_fiom": false,
+    "writable_fiom": true,
     // The top 29 bits in this value control whether the corresponding
     // HPM counters (hpmcounter31 .. hpmcounter3) are supported
     // (i.e. are not read-only zero). A set bit specifies that the
@@ -223,7 +223,7 @@
       // - "ExtContext_FourState" allows all values {Off, Initial, Clean, Dirty}.
       // - "ExtContext_TwoState" allows {Off, Dirty}, and writes of Initial and Clean get written as Dirty.
       // - "ExtContext_Off" allows only {Off}.  This makes the field read-only zero.
-      "fs_legal_states": "ExtContext_Off",
+      "fs_legal_states": "ExtContext_FourState",
       "vs_legal_states": "ExtContext_Off"
     },
     "envcfg": {
@@ -374,7 +374,7 @@
         },
         "size": {
           "len": 64,
-          "value": "0x00040000"
+          "value": "0x00800000"
         },
         "attributes": {
           "mem_type": "MainMemory",
@@ -588,7 +588,7 @@
     },
     "F": {
       "mutable_misa": false,
-      "supported": false,
+      "supported": true,
       // When to set mstatus[FS] and mstatus[SD] to 1, as a result of fflags
       // being set. There are three options:
       //
@@ -602,7 +602,7 @@
     },
     "D": {
       "mutable_misa": false,
-      "supported": false
+      "supported": true
     },
     "C": {
       "mutable_misa": false
@@ -667,16 +667,16 @@
     },
     "S": {
       "mutable_misa": false,
-      "supported": false,
+      "supported": true,
       "interrupts": {
-        "software": { "supported": false },
-        "external": { "supported": false },
-        "timer": { "supported": false }
+        "software": { "supported": true },
+        "external": { "supported": true },
+        "timer": { "supported": true }
       }
     },
     "U": {
       "mutable_misa": false,
-      "supported": false
+      "supported": true
     },
 
     "H": {
@@ -772,13 +772,13 @@
       "supported": false
     },
     "Zicntr": {
-      "supported": false
+      "supported": true
     },
     "Zicsr": {
-      "supported": false
+      "supported": true
     },
     "Zifencei": {
-      "supported": false
+      "supported": true
     },
     "Zihintntl": {
       "supported": false
@@ -1012,14 +1012,14 @@
       "supported": false
     },
     "Svbare": {
-      "supported": false,
+      "supported": true,
       "sfence_vma_illegal_if_svbare_only": true
     },
     "Sv32": {
       "supported": false
     },
     "Sv39": {
-      "supported": false
+      "supported": true
     },
     "Sv48": {
       "supported": false
